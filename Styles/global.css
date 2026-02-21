@@ -1,0 +1,83 @@
+*::before,
+*::after,
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Definindo as variáveis */
+:root {
+  /* Cores Content */
+  --content-primary: #ffffff;
+  --content-secondary: #c7c9cc;
+  --content-tertiary: #d9d9d9;
+  --content-brand: #c58de7;
+  --color-inverse: #030203;
+
+  /* Cores Background */
+  --background-primary: #020202;
+  --background-secondary: #111012;
+  --background-tertiary: #24222e;
+  --background-brand: #c58de7;
+  --background-gray: #3d3d3d;
+
+  /* Cores Accent */
+  --accent-pink: #d586e0;
+  --accent-blue: #91a1fa;
+  --accent-green: #77c0af;
+  --accent-lime: #d1dc97;
+  --accent-red: #e9a9b3;
+
+  /* Cores Gradient */
+  --gradient-border:
+    #77c0af 0%, #d1dc97 14.84%, #e9a9b3 32.15%, #d586e0 65.79%, #91a1fa 84.58%;
+  --gradient-background: #d586e0 0%, #91a1fa 98.93%;
+  --gradient-content: #c7c9cc 0%, #3d3d3d 100%;
+
+  /* Fontes Roboto Mono*/
+  --ffSora: "Sora", sans-serif;
+  --display-large: 700 4.5rem/130% var(--ffSora);
+  --display-medium: 700 2.5rem/130% var(--ffSora);
+  --display-small: 600 2rem/130% var(--ffSora);
+
+  --ffRobotoMono: "Roboto Mono", sans-serif;
+  --overline: 600 1rem/150% var(--ffRobotoMono);
+
+  --ffRobotoFlex: "Roboto Flex", sans-serif;
+  --paragraph-large: 400 1rem/150% var(--ffRobotoFlex);
+  --paragraph-medium: 400 0.875rem/150% var(--ffRobotoFlex);
+  --paragraph-small: 400 0.75rem/150% var(--ffRobotoFlex);
+  --label-medium: 600 1.25rem/150% var(--ffRobotoFlex);
+  --label-small: 600 1rem/150% var(--ffRobotoFlex);
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+html {
+  min-height: 100vh;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.9) 25%,
+      rgba(0, 0, 0, 0.8) 50%,
+      rgba(0, 0, 0, 0.5) 75%
+    ),
+    url(../assets/Background.png);
+
+  background-color: var(--background-primary);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (width >85.375rem) {
+
+    .container {
+        max-width: 70.375rem;
+        margin-inline: auto;
+    }
+}   

@@ -1,0 +1,45 @@
+header {
+
+    & div {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+        align-items: center;
+        margin-top: 2.75rem;
+        margin-bottom: 2.875rem;
+    }
+
+    & img {
+        width: 2.375rem;
+        height: 2.375rem;
+    }
+
+    & h1 {
+        font: var(--display-medium);
+        color: var(--content-primary);
+    }
+}
+
+@media (width >85.375rem) {
+    header {
+
+    & div {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: flex-start;
+        align-items: center;
+        margin-top: 4.75rem;
+        margin-bottom: 5.625rem;
+    }
+
+    & img {
+        width: 2.375rem;
+        height: 2.375rem;
+    }
+
+    & h1 {
+        font: var(--display-medium);
+        color: var(--content-primary);
+    }
+}
+}

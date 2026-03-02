@@ -6,13 +6,12 @@
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="index.css"/>
+    <link rel="stylesheet" href="index.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Sora:wght@100..800&display=swap"
       rel="stylesheet"
     />
     <title>Sorteador de números</title>
-
   </head>
   <body>
     <header class="container">
@@ -22,65 +21,71 @@
       </div>
     </header>
 
-    <main>
-      <section class="hero">
-        <span>Online - Gratuito</span>
-        <h2>Sorteador de números</h2>
-        <div class="info">
-          <article>
-            <img src="assets/Help-icon.png" alt="Icone de suporte" />
-            Como funciona o sorteador de números?
-            <p>
-              O sorteador utiliza um algoritmo de geração aleatória para criar
-              números dentro do intervalo especificado pelo usuário.
-            </p>
-          </article>
-          <article>
-            <img src="assets/Help-icon.png" alt="Icone de suporte" />
-            Posso escolher o intervalo dos números?
-            <p>
-              Sim, você pode definir os valores mínimo e máximo para o intervalo
-              dos números sorteados.
-            </p>
-          </article>
-        </div>
+    <main class="container">
+      <section class="hero first-section">
+        <span class="uppercase">Online - Gratuito</span>
+        <h2 class="uppercase">Sorteador de números</h2>
       </section>
 
-      <section class="generator">
-        <h3>Quero sortear:</h3>
+      <section class="generator second-section">
+        <h3 class="uppercase">Quero sortear:</h3>
         <p>
           Defina o intervalo e a quantidade de números, clique em "Sortear" e
           veja os resultados na tela. É rápido e fácil!
         </p>
         <div class="inputs">
-          <div class="numbers">
+          <div class="numbers uppercase">
             <label for="amount">Números</label>
             <input type="number" name="amount" id="amount" />
           </div>
-          <div class="numbers">
+          <div class="numbers uppercase">
             <label for="from">De</label>
             <input type="number" name="from" id="from" />
           </div>
-          <div class="numbers">
+          <div class="numbers uppercase">
             <label for="to">Até</label>
             <input type="number" name="to" id="to" />
           </div>
         </div>
-        <label class="toggle" for="">
+        <div class="check">
           <input type="checkbox" name="repeat" id="repeat" />
-          Não repetir número
-        </label>
+          <label class="toggle" for="repeat"></label>
+          <label for="repeat" class="desc">Não repetir número</label>
+        </div>
         <button type="submit">
           Sortear
           <img src="assets/Arrow-icon.png" alt="" />
         </button>
       </section>
 
-      <section class="result">
+      <section class="info fourth-section">
+        <article>
+          <img src="assets/Help-icon.png" alt="Icone de suporte" />
+          <p>
+            Como funciona o sorteador de números?
+            <small>
+              O sorteador utiliza um algoritmo de geração aleatória para criar
+              números dentro do intervalo especificado pelo usuário.
+            </small>
+          </p>
+        </article>
+        <article>
+          <img src="assets/Help-icon.png" alt="Icone de suporte" />
+          <p>
+            Posso escolher o intervalo dos números?
+            <small>
+              Sim, você pode definir os valores mínimo e máximo para o intervalo
+              dos números sorteados.
+            </small>
+          </p>
+        </article>
+      </section>
+
+      <section class="result third-section">
         <h4>Resultado do sorteio</h4>
         <p>1° Resultado</p>
 
-        <div class="numbers-result">
+        <div class="numbers-result hidden">
           <span class="number"></span>
           <span class="number"></span>
           <button type="submit">
@@ -90,7 +95,5 @@
         </div>
       </section>
     </main>
-
-    <script src="script.js"></script>
   </body>
 </html>

@@ -17,6 +17,7 @@ header {
     & h1 {
         font: var(--display-medium);
         color: var(--content-primary);
+        font-size: 1.5rem;
     }
 }
 

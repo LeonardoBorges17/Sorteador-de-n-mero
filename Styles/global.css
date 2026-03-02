@@ -30,9 +30,8 @@
   --accent-red: #e9a9b3;
 
   /* Cores Gradient */
-  --gradient-border:
-    #77c0af 0%, #d1dc97 14.84%, #e9a9b3 32.15%, #d586e0 65.79%, #91a1fa 84.58%;
-  --gradient-background: #d586e0 0%, #91a1fa 98.93%;
+  --gradient-border: linear-gradient(to right, #77c0af 0%, #d1dc97 14.84%, #e9a9b3 32.15%, #d586e0 65.79%, #91a1fa 84.58%);
+  --gradient-background: linear-gradient(to right, #d586e0 0%, #91a1fa 98.93%);
   --gradient-content: #c7c9cc 0%, #3d3d3d 100%;
 
   /* Fontes Roboto Mono*/
@@ -63,8 +62,10 @@ html {
       to bottom,
       rgba(0, 0, 0, 1) 0%,
       rgba(0, 0, 0, 0.9) 25%,
-      rgba(0, 0, 0, 0.8) 50%,
-      rgba(0, 0, 0, 0.5) 75%
+      rgba(0, 0, 0, 0.7) 40%,
+      rgba(0, 0, 0, 0.6) 50%,
+      rgba(0, 0, 0, 0.5) 60%,
+      rgba(0, 0, 0, 0.4) 75%
     ),
     url(../assets/Background.png);
 
@@ -72,6 +73,15 @@ html {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+.container {
+  max-width: 19.875rem;
+  margin-inline: auto;
+}
+
+.hidden {
+  display: none;
 }
 
 @media (width >85.375rem) {

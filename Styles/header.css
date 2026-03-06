@@ -21,7 +21,7 @@ header {
     }
 }
 
-@media (width >85.375rem) {
+@media (width >=85.375rem) {
     header {
 
     & div {
@@ -41,6 +41,7 @@ header {
     & h1 {
         font: var(--display-medium);
         color: var(--content-primary);
+        font-size: 1.25rem;
     }
 }
 }

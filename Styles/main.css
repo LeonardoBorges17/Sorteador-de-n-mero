@@ -179,7 +179,9 @@ main {
         var(--gradient-border);
       background-origin: border-box;
       background-clip: padding-box, border-box;
-      background-size: 100% 100%, 200% 200%;
+      background-size:
+        100% 100%,
+        200% 200%;
       animation: gradient-spin 3s linear infinite;
     }
   }
@@ -205,10 +207,261 @@ main {
         flex-wrap: wrap;
         font: var(--paragraph-medium);
         color: var(--content-brand);
-        
+
         & small {
           font: var(--paragraph-small);
           color: var(--content-primary);
+        }
+      }
+    }
+  }
+}
+
+@media (width >= 85.375em) {
+  main {
+    display: grid;
+    column-gap: 6.75rem;
+    row-gap: 3.75rem;
+    grid-template-areas:
+      "A B"
+      "D B";
+
+    & .first-section {
+      grid-area: A;
+    }
+
+    & .second-section {
+      grid-area: B;
+    }
+
+    & .third-section {
+      grid-area: C;
+      display: none;
+    }
+
+    & .fourth-section {
+      grid-area: D;
+    }
+
+    & .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+
+      & span {
+        font: var(--overline);
+        background-image: linear-gradient(
+          to right,
+          var(--content-secondary),
+          var(--background-gray)
+        );
+
+        /* Faz o fundo ficar apenas atrás do texto */
+        -webkit-background-clip: text;
+        background-clip: text;
+
+        /* Torna a cor original do texto transparente para mostrar o fundo */
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+
+        /* Ocupa todo o espaço disponível para ampliar o dêgrade */
+        display: block;
+      }
+
+      & h2 {
+        font: var(--display-large);
+        color: var(--content-primary);
+        max-width: 90%;
+      }
+    }
+
+    & .generator {
+      margin-top: 2.625rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+
+      & h3 {
+        font: var(--label-medium);
+        color: var(--content-primary);
+      }
+
+      & p {
+        font: var(--paragraph-medium);
+        color: var(--content-tertiary);
+      }
+
+      & .inputs {
+        display: flex;
+        flex-direction: row;
+        gap: 0.75rem;
+        margin-block: 2.5rem 1.25rem;
+
+        & input[type="number"]::-webkit-outer-spin-button,
+        & input[type="number"]::-webkit-inner-spin-button {
+          -webkit-appearance: none;
+        }
+
+        & input[type="number"] {
+          background-color: var(--background-secondary);
+          border-radius: 0.5rem;
+          border: 1px solid transparent;
+          cursor: pointer;
+        }
+        & input[type="number"]:hover {
+          background-image:
+            linear-gradient(
+              var(--background-tertiary),
+              var(--background-tertiary)
+            ),
+            var(--gradient-border);
+          background-origin: border-box;
+          background-clip: padding-box, border-box;
+        }
+
+        & input[type="number"]:focus {
+          outline: none;
+        }
+
+        & .numbers {
+          display: flex;
+          flex-direction: column;
+          max-width: 5.375rem;
+          max-height: 5.5rem;
+          gap: 0.5rem;
+
+          & label {
+            font: var(--label-medium);
+            font-size: 1rem;
+            color: var(--content-secondary);
+            text-align: center;
+          }
+
+          & input {
+            height: 3.5rem;
+            text-align: center;
+            font: var(--display-small);
+            color: var(--content-secondary);
+            background-color: var(--background-secondary);
+            border-radius: 0.5rem;
+          }
+        }
+      }
+
+      & .check {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 2.5rem;
+
+        & #repeat {
+          display: none;
+        }
+
+        & .toggle {
+          position: relative;
+          display: block;
+          width: 1.875rem;
+          height: 1.25rem;
+          border-radius: 1rem;
+          background-color: var(--content-secondary);
+          cursor: pointer;
+          align-items: center;
+        }
+
+        & .toggle::after {
+          content: "";
+          position: absolute;
+          top: 0.2rem;
+          left: 0.2rem;
+          width: 0.875rem;
+          height: 0.875rem;
+          background-color: var(--content-primary);
+          border-radius: 50%;
+          transition:
+            transform 0.3s,
+            background-color 0.3s;
+        }
+
+        & #repeat:checked + .toggle {
+          background-image: var(--gradient-background);
+        }
+
+        & #repeat:checked + .toggle::after {
+          transform: translateX(0.625rem);
+        }
+
+        & .desc {
+          font: var(--paragraph-small);
+          color: var(--content-primary);
+        }
+      }
+
+      & button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        font: var(--label-medium);
+        color: var(--content-primary);
+        background-color: var(--background-tertiary);
+        padding-block: 1rem;
+        border-radius: 0.5rem;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+
+        /* Essencial para o efeito funcionar */
+        position: relative;
+        border: 2px solid transparent; /* Espessura da borda */
+        background-clip: padding-box; /* Impede o fundo de invadir a borda */
+        overflow: hidden;
+        cursor: pointer;
+        z-index: 1;
+        transition: all 0.3s ease;
+      }
+
+      & button:hover {
+        background-image:
+          linear-gradient(
+            var(--background-tertiary),
+            var(--background-tertiary)
+          ),
+          var(--gradient-border);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        background-size:
+          100% 100%,
+          200% 200%;
+        animation: gradient-spin 3s linear infinite;
+      }
+    }
+
+    & .info {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+      margin-bottom: 2.75rem;
+
+      & article {
+        display: flex;
+        gap: 0.5rem;
+
+        & img {
+          width: 1.25rem;
+          height: 1.25rem;
+        }
+
+        & p {
+          display: flex;
+          flex-direction: column;
+          flex-wrap: wrap;
+          font: var(--paragraph-medium);
+          color: var(--content-brand);
+
+          & small {
+            font: var(--paragraph-small);
+            color: var(--content-primary);
+          }
         }
       }
     }

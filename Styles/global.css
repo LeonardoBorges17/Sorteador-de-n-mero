@@ -84,7 +84,7 @@ html {
   display: none;
 }
 
-@media (width >85.375rem) {
+@media (width >=85.375rem) {
 
     .container {
         max-width: 70.375rem;

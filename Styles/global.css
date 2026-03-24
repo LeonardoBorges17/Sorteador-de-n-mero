@@ -80,8 +80,8 @@ html {
   margin-inline: auto;
 }
 
-.hidden {
-  display: none;
+.flex {
+  display: flex;
 }
 
 @media (width >=85.375rem) {

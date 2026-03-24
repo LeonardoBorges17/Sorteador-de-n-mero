@@ -15,7 +15,7 @@ main {
   }
 
   & .third-section {
-    grid-area: C;
+    grid-area: B;
   }
 
   & .fourth-section {
@@ -55,7 +55,7 @@ main {
 
   & .generator {
     margin-top: 2.625rem;
-    display: flex;
+    display: none;
     flex-direction: column;
     gap: 2px;
 
@@ -212,6 +212,121 @@ main {
           font: var(--paragraph-small);
           color: var(--content-primary);
         }
+
+        & .result {
+          & h4 {
+            font: var(--label-medium);
+            color: var(--content-primary);
+          }
+
+          & p {
+            font: var(--overline);
+            color: var(--content-secondary);
+          }
+
+          & .numbers-result {
+            & span {
+              font: var(--overline);
+              font-weight: 2.5rem;
+              color: var(--content-brand);
+            }
+
+            & button {
+              font: var(--label-medium);
+              color: var(--content-tertiary);
+              background-color: var(--background-tertiary);
+              border: none;
+              border-radius: 0.5rem;
+
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              gap: 0.5rem;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  & .result {
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 3.75rem;
+    margin-bottom: 5.375rem;
+
+    & h4 {
+      font: var(--label-medium);
+      color: var(--content-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    & p {
+      font: var(--overline);
+      color: var(--content-secondary);
+    }
+
+    & .numbers-result {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      & div {
+        display: flex;
+        gap: 0.5rem;
+        margin-block: 2.5rem;
+
+        & span {
+          font: var(--overline);
+          font-size: 3rem;
+          color: var(--content-brand);
+          padding: 0.5rem 1rem;
+        }
+      }
+
+      & button {
+        width: 19.875rem;
+        font: var(--label-medium);
+        color: var(--content-tertiary);
+        font-size: 1rem;
+        background-color: var(--background-tertiary);
+        border-radius: 0.5rem;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1rem 2rem;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+
+        /* Essencial para o efeito funcionar */
+        position: relative;
+        border: 2px solid transparent; /* Espessura da borda */
+        background-clip: padding-box; /* Impede o fundo de invadir a borda */
+        overflow: hidden;
+        cursor: pointer;
+        z-index: 1;
+        transition: all 0.3s ease;
+      }
+
+      & button:hover {
+        background-image:
+          linear-gradient(
+            var(--background-tertiary),
+            var(--background-tertiary)
+          ),
+          var(--gradient-border);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        background-size:
+          100% 100%,
+          200% 200%;
+        animation: gradient-spin 3s linear infinite;
       }
     }
   }
@@ -219,12 +334,15 @@ main {
 
 @media (width >= 85.375em) {
   main {
+    width: 100%;
+    max-width: 1126px;
+    margin-inline: auto;
     display: grid;
-    column-gap: 6.75rem;
-    row-gap: 3.75rem;
     grid-template-areas:
       "A B"
       "D B";
+    column-gap: 6.75rem;
+    row-gap: 3.75rem;
 
     & .first-section {
       grid-area: A;
@@ -232,11 +350,11 @@ main {
 
     & .second-section {
       grid-area: B;
+      display: none;
     }
 
     & .third-section {
-      grid-area: C;
-      display: none;
+      grid-area: B;
     }
 
     & .fourth-section {
@@ -271,13 +389,12 @@ main {
       & h2 {
         font: var(--display-large);
         color: var(--content-primary);
-        max-width: 90%;
+        width: fit-content;
       }
     }
 
     & .generator {
       margin-top: 2.625rem;
-      display: flex;
       flex-direction: column;
       gap: 2px;
 
@@ -418,6 +535,14 @@ main {
         cursor: pointer;
         z-index: 1;
         transition: all 0.3s ease;
+
+        & img {
+          transition: transform 1s;
+        }
+      }
+
+      & button:hover img {
+        animation: mover 1s infinite ease-in-out;
       }
 
       & button:hover {
@@ -465,6 +590,85 @@ main {
         }
       }
     }
+    & .result {
+      height: fit-content;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin-top: 3.75rem;
+
+      & h4 {
+        font: var(--label-medium);
+        color: var(--content-primary);
+        margin-bottom: 0.25rem;
+      }
+
+      & p {
+        font: var(--overline);
+        color: var(--content-secondary);
+      }
+
+      & .numbers-result {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        & div {
+          display: flex;
+          gap: 0.5rem;
+          margin-block: 2.5rem;
+
+          & span {
+            font: var(--overline);
+            font-size: 3rem;
+            color: var(--content-brand);
+            padding: 0.5rem 1rem;
+          }
+        }
+
+        & button {
+          width: 30.125rem;
+          font: var(--label-medium);
+          color: var(--content-tertiary);
+          background-color: var(--background-tertiary);
+          border-radius: 0.5rem;
+
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 1rem;
+          padding: 1rem 7rem;
+          border: 2px solid transparent;
+          transition: all 0.3s ease;
+
+          /* Essencial para o efeito funcionar */
+          position: relative;
+          border: 2px solid transparent; /* Espessura da borda */
+          background-clip: padding-box; /* Impede o fundo de invadir a borda */
+          overflow: hidden;
+          cursor: pointer;
+          z-index: 1;
+          transition: all 0.3s ease;
+        }
+
+        & button:hover {
+          background-image:
+            linear-gradient(
+              var(--background-tertiary),
+              var(--background-tertiary)
+            ),
+            var(--gradient-border);
+          background-origin: border-box;
+          background-clip: padding-box, border-box;
+          background-size:
+            100% 100%,
+            200% 200%;
+          animation: gradient-spin 3s linear infinite;
+        }
+      }
+    }
   }
 }
 
@@ -477,5 +681,17 @@ main {
   }
   100% {
     background-position: 0% 50%;
+  }
+}
+
+@keyframes mover {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+  100% {
+    transform: translateX(0);
   }
 }

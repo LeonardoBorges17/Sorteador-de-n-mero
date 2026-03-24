@@ -27,7 +27,7 @@
         <h2 class="uppercase">Sorteador de números</h2>
       </section>
 
-      <section class="generator second-section">
+      <section class="generator second-section flex">
         <h3 class="uppercase">Quero sortear:</h3>
         <p>
           Defina o intervalo e a quantidade de números, clique em "Sortear" e
@@ -82,14 +82,16 @@
       </section>
 
       <section class="result third-section">
-        <h4>Resultado do sorteio</h4>
-        <p>1° Resultado</p>
+        <h4 class="uppercase">Resultado do sorteio</h4>
+        <p class="uppercase">1° Resultado</p>
 
         <div class="numbers-result hidden">
-          <span class="number"></span>
-          <span class="number"></span>
-          <button type="submit">
-            Sortear novamente
+          <div>
+            <span class="number">23</span>
+            <span class="number">12</span>
+          </div>
+          <button type="submit" class="uppercase">
+            <span>Sortear novamente</span>
             <img src="assets/replay-icon.png" alt="Ícone de repetição" />
           </button>
         </div>

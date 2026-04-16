@@ -27,7 +27,7 @@
         <h2 class="uppercase">Sorteador de números</h2>
       </section>
 
-      <section class="generator second-section flex">
+      <section class="generator second-section flex" id="generator">
         <h3 class="uppercase">Quero sortear:</h3>
         <p>
           Defina o intervalo e a quantidade de números, clique em "Sortear" e
@@ -36,15 +36,15 @@
         <div class="inputs">
           <div class="numbers uppercase">
             <label for="amount">Números</label>
-            <input type="number" name="amount" id="amount" />
+            <input type="number" min="1" max="3" name="amount" id="amount" />
           </div>
           <div class="numbers uppercase">
             <label for="from">De</label>
-            <input type="number" name="from" id="from" />
+            <input type="number" min="0" max="100" name="from" id="from" />
           </div>
           <div class="numbers uppercase">
             <label for="to">Até</label>
-            <input type="number" name="to" id="to" />
+            <input type="number" min="0" max="100" name="to" id="to" />
           </div>
         </div>
         <div class="check">
@@ -52,7 +52,7 @@
           <label class="toggle" for="repeat"></label>
           <label for="repeat" class="desc">Não repetir número</label>
         </div>
-        <button type="submit">
+        <button type="submit" id="draw">
           Sortear
           <img src="assets/Arrow-icon.png" alt="" />
         </button>
@@ -81,21 +81,20 @@
         </article>
       </section>
 
-      <section class="result third-section">
+      <section class="result third-section" id="result">
         <h4 class="uppercase">Resultado do sorteio</h4>
-        <p class="uppercase">1° Resultado</p>
+        <p class="uppercase" id="contadorSorteio">1° Resultado</p>
 
-        <div class="numbers-result hidden">
-          <div>
-            <span class="number">23</span>
-            <span class="number">12</span>
-          </div>
-          <button type="submit" class="uppercase">
+        <div class="numbers-result hidden" id="drawResults">
+          <div></div>
+          <button type="submit" class="uppercase" id="drawRepeat">
             <span>Sortear novamente</span>
             <img src="assets/replay-icon.png" alt="Ícone de repetição" />
           </button>
         </div>
       </section>
     </main>
+
+    <script src="script.js"></script>
   </body>
 </html>
